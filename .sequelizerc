@@ -1,0 +1,8 @@
+const path = require('path');
+
+module.exports = {
+  config: path.resolve(__dirname, 'src', 'config', 'sequelize-cli.cjs'),
+  'migrations-path': path.resolve(__dirname, 'src', 'db', 'migrations'),
+  'models-path': path.resolve(__dirname, 'src', 'model'),
+  'seeders-path': path.resolve(__dirname, 'src', 'db', 'seeders')
+};

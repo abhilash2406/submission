@@ -1,0 +1,17 @@
+{
+  "run_id": "k6-100k-run1",
+  "vus": 50,
+  "total_requests": 100000,
+  "unique_created_201": 80000,
+  "duplicate_replays_200": 20000,
+  "unexpected_errors": 0,
+  "duration_seconds": 110.92,
+  "throughput_rps": 901.56,
+  "latency_ms": {
+    "avg": 55.31,
+    "p50": 47.41,
+    "p95": 72.31,
+    "p99": 0,
+    "max": 790
+  }
+}

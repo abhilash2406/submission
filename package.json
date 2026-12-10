@@ -1,0 +1,65 @@
+{
+  "name": "submissions-api-load-flink",
+  "version": "1.0.0",
+  "description": "REST API for form submissions with PostgreSQL idempotency, k6 load testing, and Apache Flink live hourly aggregation",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:unit": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/unit",
+    "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/integration",
+    "db:migrate": "npx sequelize-cli db:migrate",
+    "db:migrate:undo": "npx sequelize-cli db:migrate:undo",
+    "db:migrate:status": "npx sequelize-cli db:migrate:status",
+    "load-test": "k6 run load-tests/submission-load-test.js",
+    "flink:test": "mvn -f src/flink/pom.xml test",
+    "flink:start": "mvn -f src/flink/pom.xml compile exec:exec"
+  },
+  "keywords": [
+    "express",
+    "postgresql",
+    "sequelize",
+    "zod",
+    "k6",
+    "apache-flink"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "basic-auth": "^3.1.0",
+    "chalk": "^6.0.1",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dayjs": "^1.11.23",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "morgan": "^1.12.1",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.19.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "sequelize-cli": "^6.6.5"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "src/"
+    ],
+    "ignore": [
+      "src/flink/",
+      "logs/",
+      "*.log",
+      "tests/"
+    ],
+    "ext": "js,mjs,cjs,json"
+  }
+}
